@@ -1,1 +1,1 @@
-Welcome to the wdym wiki!
+[API Documentation](https://github.com/abircb/wdym/wiki/API-Documentation)
