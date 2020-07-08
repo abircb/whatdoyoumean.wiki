@@ -7,11 +7,13 @@ What do you mean?
 
 __Internal implementation__: A custom ([Duplex](https://nodejs.org/api/stream.html#stream_class_stream_duplex)) [Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform) stream.
 
-**Kind**: global class
-
 * [WDYM](#WDYM)
     * [._transform(chunk, encoding, callback)](#WDYM+_transform)
     * [.isCLF(line)](#WDYM+isCLF) ⇒ <code>Array</code>
+
+**Kind**: global class
+
+**Parent**: [stream.Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform)
 
 <a name="WDYM+_transform"></a>
 
