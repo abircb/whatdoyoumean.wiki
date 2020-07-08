@@ -41,9 +41,7 @@ Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common
 
 **Return value**: returns an <code>Array</code> whose contents match the schema below (if the line is in CLF) or ``null``.
 
-[ 
-
-  `0`: input,
+[  `0`: input,
 
   `1`: remote host/IP Address of the client,
 
@@ -59,5 +57,4 @@ Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common
 
   `7`: size of the object returned to the client (in bytes),
   
-  `...`: miscellaneous
-] 
+  `...`: miscellaneous ] 
