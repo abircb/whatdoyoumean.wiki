@@ -39,7 +39,7 @@ Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common
 | --- | --- | --- |
 | line | <code>String</code> | the string to match |
 
-**More on the return value**: returns an <code>Array</code> whose contents match the schema below (if the line is in CLF) or ``null``
+**Return value**: returns an <code>Array</code> whose contents match the schema below (if the line is in CLF) or ``null``
 
 [ 
 
