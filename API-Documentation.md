@@ -86,6 +86,11 @@ Parses the CLF logs and converts them to CSV.
 | --- | --- | --- |
 | clf | <code>String</code> | the CLF logs — separated by the newline character |
 
+**Throws**:
+
+- <code>IncorrectFormatError</code> - when one (or more) of the logs is not in CLF
+- <code>ValidationError</code> - when one (or more) of the logs' components fail to validate
+
 **Return value**: the logs as a single CSV string.
 
 __Example__:
@@ -117,6 +122,11 @@ Parses the CLF logs and converts them to JSON.
 | Param | Type | Description |
 | --- | --- | --- |
 | clf | <code>String</code> | the CLF logs — separated by the newline character |
+
+**Throws**:
+
+- <code>IncorrectFormatError</code> - when one (or more) of the logs is not in CLF
+- <code>ValidationError</code> - when one (or more) of the logs' components fail to validate
 
 **Return value**: the logs as a single JSON object that corresponds to the schema in the example below
 
