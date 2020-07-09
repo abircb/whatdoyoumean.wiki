@@ -5,6 +5,21 @@ What do you mean?
 
 __Internal implementation__: A custom ([Duplex](https://nodejs.org/api/stream.html#stream_class_stream_duplex)) [Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform) stream.
 
+__Getting Started__:
+
+When you want to convert CLF to CSV:
+
+```js
+const wdymCSV = require('wdym').csv
+```
+
+When you want to convert CLF to JSON:
+```js
+const wdymJSON = require('wdym').json
+```
+
+## API methods
+
 * __Class__: [WDYM](#class-wdym)
     * [.isCLF(line)](#WDYM+isCLF) ⇒ <code>Array</code>
 * __Children__: 
