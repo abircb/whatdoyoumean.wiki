@@ -7,8 +7,11 @@ __Internal implementation__: A custom ([Duplex](https://nodejs.org/api/stream.ht
 
 * __Class__: [WDYM](#class-wdym)
     * [.isCLF(line)](#WDYM+isCLF) ⇒ <code>Array</code>
-* __Children__: [WDYM_CSV](#class-wdym_csv)
-    * [toCSV(clf)](#class-wdym_csv+toCSV) ⇒ ``String``
+* __Children__: 
+    * [WDYM_CSV](#class-wdym_csv)
+        * [toCSV(clf)](#class-wdym_csv+toCSV) ⇒ ``String``
+    * [WDYM_JSON](#class-wdym_json)
+        * [toJSON(clf)](#class-wdym_json+toJSON) ⇒ ``String``
 
 ## Class: WDYM
 
@@ -29,7 +32,26 @@ Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common
 | [options] | <code>Object</code> |  |
 | [options.strict] | <code>Boolean</code> | enables strict mode |
 
-**Return value**: returns an <code>Array</code> whose contents match the [schema](#schema) below (if the line is in CLF) or ``null``.
+**Return value**: returns an <code>Array</code> whose contents match the [schema](#csv-schema) below (if the line is in CLF) or ``null``.
+
+__Example__:
+```js
+const wdymCSV = require('wdym').csv
+const clf = '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326'
+
+const match = wdymCSV.isCLF(clf, { strict: true })
+//=> [ 
+//  '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326',
+//  '127.0.0.1',
+//  '-',
+//  'g',
+//  '27/Apr/2012:11:27:36 +0700',
+//  'GET /ss.html HTTP/1.1',
+//  '200',
+//  '2326',
+//  ...
+// ]
+```
 
 ## Class: WDYM_CSV
 
@@ -43,7 +65,7 @@ Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common
 
 Parses the CLF logs and converts them to CSV.
 
-**Kind**: instance method of [<code>WDYM</code>](#class-wdym)
+**Kind**: instance method of [<code>WDYM_CSV</code>](#class-wdym_csv)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -57,27 +79,56 @@ __Example__:
 const wdymCSV = require('wdym').csv
 const clf = '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326'
 
-const match = wdymCSV.isCLF(clf, {strict: true})
-//=> [ 
-//  '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326',
-//  '127.0.0.1',
-//  '-',
-//  'g',
-//  '27/Apr/2012:11:27:36 +0700',
-//  'GET /ss.html HTTP/1.1',
-//  '200',
-//  '2326',
-//  ...
-// ]
-
 const csv = wdymCSV.toCSV(clf)
 //=> 
 //  REMOTE HOST,REMOTE LOG NAME,USER ID,DATE,REQUEST,HTTP STATUS CODE,SIZE
 //  127.0.0.1,-,g,Fri Apr 27 2012 09:57:36 GMT+0530 (India Standard Time),GET /ss.html HTTP/1.1,200,2326
 ```
 
-<a name="schema"></a>
+## Class: WDYM_JSON
+
+**Kind**: global class
+
+**Parent**: [WDYM](#class-wdym)
+
+<a name="class-wdym_json+toJSON"></a>
+
+### wdym.toJSON(clf) ⇒ <code>Array</code>
+
+Parses the CLF logs and converts them to JSON.
+
+**Kind**: instance method of [<code>WDYM_JSON</code>](#class-wdym_json)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| clf | <code>String</code> | the CLF logs — separated by the newline character |
+
+**Return value**: the logs as a single JSON object that corresponds to the schema in the example below
+
+__Example__:
+
+```js
+const wdymJSON = require('wdym').json
+const clf = '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326'
+
+const json = wdymJSON.toJSON(clf)
+//=> {
+//  "log": [
+//    {
+//      "remoteHost": "127.0.0.1",
+//      "remoteLogName": "-",
+//      "authUser": "g",
+//      "date": "2012-04-27T04:27:36.000Z",
+//      "request": "GET /ss.html HTTP/1.1",
+//      "status": 200,
+//      "size": 2326
+//    }
+//  ]
+// }
+```
+
 ## Notes
+<a name="csv-schema"></a>
 __more on__ [.isCLF(line)](#WDYM+isCLF) __return value__: 
 
 [  `0`: input,
