@@ -1,45 +1,84 @@
-<a name="WDYM"></a>
-
 ## WDYM
 What do you mean?
 
-**Overview**: Converts [Common Log Format (CLF)](https://en.wikipedia.org/wiki/Common_Log_Format) into more useful JSON.
+**Overview**: Converts [Common Log Format (CLF)](https://en.wikipedia.org/wiki/Common_Log_Format) into more useful JSON and/or CSV.
 
 __Internal implementation__: A custom ([Duplex](https://nodejs.org/api/stream.html#stream_class_stream_duplex)) [Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform) stream.
 
-* [WDYM](#WDYM)
-    * [._transform(chunk, encoding, callback)](#WDYM+_transform)
+* __Class__: [WDYM](#class-wdym)
     * [.isCLF(line)](#WDYM+isCLF) ⇒ <code>Array</code>
+* __Children__: [WDYM_CSV](#class-wdym_csv)
+    * [toCSV(clf)](#class-wdym_csv+toCSV) ⇒ ``String``
 
-**Kind**: global class
+## Class: WDYM
 
-**Parent**: [stream.Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform)
+**Kind**: global class, no constructor — instance method(s) can only be used through its child classes.
 
-<a name="WDYM+_transform"></a>
-
-### wdym.\_transform(chunk, encoding, callback)
-Transforms input stream in Common Log Format into useful JSON.
-
-**Kind**: instance method of [<code>WDYM</code>](#WDYM)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| chunk | <code>stream.Readable</code> | the input stream of data |
-| encoding | <code>String</code> | character encoding of the chunk |
-| callback | <code>function</code> | called when processing is complete for the supplied chunk |
+**Parent**: This class inherits from [stream.Transform](https://nodejs.org/api/stream.html#stream_class_stream_transform), allowing the objects of its child classes to be used in pipes and similar stream operations.
 
 <a name="WDYM+isCLF"></a>
 
-### wdym.isCLF(line) ⇒ <code>Array</code>
-Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common_Log_Format) (ASCII) CLF Log format.
+### wdym.isCLF(line, [options]) ⇒ <code>Array</code>
+Matches the provided line to [standardised](https://en.wikipedia.org/wiki/Common_Log_Format) (ASCII) CLF Log format. If in strict mode, returns the full match only after validation of each log's components (such as remote host and HTTP status code).
 
-**Kind**: instance method of [<code>WDYM</code>](#WDYM)
+**Kind**: instance method of [<code>WDYM</code>](#class-wdym)
 
 | Param | Type | Description |
 | --- | --- | --- |
 | line | <code>String</code> | the string to match |
+| [options] | <code>Object</code> |  |
+| [options.strict] | <code>Boolean</code> | enables strict mode |
 
-**Return value**: returns an <code>Array</code> whose contents match the schema below (if the line is in CLF) or ``null``.
+**Return value**: returns an <code>Array</code> whose contents match the [schema](#schema) below (if the line is in CLF) or ``null``.
+
+## Class: WDYM_CSV
+
+**Kind**: global class
+
+**Parent**: [WDYM](#class-wdym)
+
+<a name="class-wdym_csv+toCSV"></a>
+
+### wdym.toCSV(clf) ⇒ <code>Array</code>
+
+Parses the CLF logs and converts them to CSV.
+
+**Kind**: instance method of [<code>WDYM</code>](#class-wdym)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| clf | <code>String</code> | the CLF logs — separated by the newline character |
+
+**Return value**: the logs as a single CSV string.
+
+__Example__:
+
+```js
+const wdymCSV = require('wdym').csv
+const clf = '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326'
+
+const match = wdymCSV.isCLF(clf, {strict: true})
+//=> [ 
+//  '127.0.0.1 - g [27/Apr/2012:11:27:36 +0700] "GET /ss.html HTTP/1.1" 200 2326',
+//  '127.0.0.1',
+//  '-',
+//  'g',
+//  '27/Apr/2012:11:27:36 +0700',
+//  'GET /ss.html HTTP/1.1',
+//  '200',
+//  '2326',
+//  ...
+// ]
+
+const csv = wdymCSV.toCSV(clf)
+//=> 
+//  REMOTE HOST,REMOTE LOG NAME,USER ID,DATE,REQUEST,HTTP STATUS CODE,SIZE
+//  127.0.0.1,-,g,Fri Apr 27 2012 09:57:36 GMT+0530 (India Standard Time),GET /ss.html HTTP/1.1,200,2326
+```
+
+<a name="schema"></a>
+## Notes
+__more on__ [.isCLF(line)](#WDYM+isCLF) __return value__: 
 
 [  `0`: input,
 
